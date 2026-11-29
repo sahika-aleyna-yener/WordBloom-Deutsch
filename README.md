@@ -29,7 +29,7 @@ Türkçe konuşanlar için Almanca kelime uygulaması. Günde birkaç dakikada, 
   - cümle doldurma: ä ö ü ß tuşları var, küçük yazım hatalarında hoşgörülü
 - **Kısa modlar:** hızlı tur (1 dk), artikel oyunu, cümle doldur, zor kelimeler, konuya göre çalışma, kalıp turu.
 - **Artikel renkleri ve kuralları:** der mavi, die pembe, das yeşil. Kurala uyan kelimelerde ipucu çıkar, örneğin “-ung → die”.
-- **Cezasız seri:** haftada bir günlük kaçırma otomatik affedilir. Filiz suçlamaz, sadece “susadım” der.
+- **Cezasız seri:** haftada bir günlük kaçırma otomatik affedilir. Mochi suçlamaz, sadece “susadım” der.
 - **Takvim hatırlatıcısı (.ics):** her gün seçtiğin saatte bildirim.
 - **İzle & dinle:** seviyeye göre YouTube önerileri (Nicos Weg, Easy German, Deutsch mit Marija…).
 - **Sesli okuma:** tarayıcının Almanca sesiyle.

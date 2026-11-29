@@ -794,7 +794,7 @@ function vWelcome() {
   return `<div style="text-align:center;padding-top:20px" class="pop">
     ${logo().replace('class="logo"', 'class="logo" style="justify-content:center"')}
     <div style="width:170px;margin:18px auto 0">${mascot(1, 'happy')}</div>
-    <h1 style="margin-top:6px">Merhaba, ben Filiz!</h1>
+    <h1 style="margin-top:6px">Merhaba, ben Mochi!</h1>
     <p class="muted" style="margin:10px 8px 22px;line-height:1.5">Almanca kelimeleri her gün birkaç dakikada birlikte büyütelim. Kayıt yok, hazırlık yok: hemen 1 dakikalık bir tanışma turuyla başlıyoruz.</p>
     <div class="card" style="text-align:left"><b style="font-size:15px">Yol haritan</b>
       <div class="small muted" style="margin:6px 0 12px;line-height:1.5">A1’den başlayıp her bölümü sırayla açacağız; hiçbir kelime atlanmaz. Bildiğin kelimelerde “Bunu zaten biliyorum” diyerek hızla ilerleyebilirsin.</div>
@@ -853,14 +853,14 @@ function vHome() {
   const away = S.lastVisitPrev && (Date.now() - S.lastVisitPrev) > 2 * DAY;
   let banner = '';
   if (state.frozeNow) banner = `<div class="banner"><span style="font-size:20px">❄️</span><div style="flex:1">Dün ara verdin ama dert değil: ${state.frozeNow === 'gift' ? 'ödül olarak kazandığın <b>seri korumalarından birini</b>' : 'bu haftanın <b>seri dondurma hakkını</b>'} kullandım, serin devam ediyor.</div></div>`;
-  else if (away) banner = `<div class="banner warm"><span style="font-size:20px">👋</span><div style="flex:1"><b>Tekrar hoş geldin!</b> Filiz seni özlemiş. Kaldığın yerden sadece 1 dakikalık bir tur?</div><button class="btn btn-sm btn-white" data-act="start" data-k="quick">Hızlı tur</button></div>`;
+  else if (away) banner = `<div class="banner warm"><span style="font-size:20px">👋</span><div style="flex:1"><b>Tekrar hoş geldin!</b> Mochi seni özlemiş. Kaldığın yerden sadece 1 dakikalık bir tur?</div><button class="btn btn-sm btn-white" data-act="start" data-k="quick">Hızlı tur</button></div>`;
   const cu = currentUnit(), cuSeen = cu.ids.filter(isSeen).length, cuPct = Math.round(cuSeen / cu.ids.length * 100);
   const lvUnits = UNITS.filter(u => u.l === cu.l), cuN = lvUnits.indexOf(cu) + 1;
   const lvl = currentLevel(), lvTot = levelIds(lvl).length, lvKnown = learnedCount(lvl);
   let acc7n = 0, acc7ok = 0; weekData().forEach(x => { acc7n += x.n; acc7ok += x.ok; });
   const goalMet = t.n >= goal;
   const isNew = !seenCount() && !Object.keys(S.days).length;
-  const heroTitle = isNew ? 'Almancaya ilk adım! 🌱' : goalMet ? 'Bugünlük hedef tamam! 🎉' : thirsty ? 'Filiz susadı 💧' : 'Bir bölüm daha yaklaştın!';
+  const heroTitle = isNew ? 'Almancaya ilk adım! 🌱' : goalMet ? 'Bugünlük hedef tamam! 🎉' : thirsty ? 'Mochi susadı 💧' : 'Bir bölüm daha yaklaştın!';
   const heroSub = isNew ? `İlk dersin: <b>${esc(cu.u)}</b>. Kelimeleri tek tek tanıyıp hemen pekiştireceğiz; sadece birkaç dakika.` : goalMet ? 'Harika gidiyorsun. İstersen bonus turla serini parlat.' : thirsty ? 'Kısa bir turla canlandır; sadece birkaç dakika.' : `Bugün ${due20 ? due20 + ' tekrar' : ''}${due20 && newLeft ? ' + ' : ''}${newLeft ? newLeft + ' yeni kelime' : ''}${!due20 && !newLeft ? 'bonus kelimeler' : ''} seni bekliyor.`;
   const planBtn = (cls, pic, title, desc, meta, act, k, done) => `<button class="${cls} ${done ? 'ok' : ''}" data-act="${act}" ${k}><span class="pic">${pic}</span><span style="flex:1;min-width:0"><b>${title}</b><span class="small" style="display:block;margin-top:2px">${desc}</span><span class="meta">${meta}</span></span><span class="go">${done ? '✓' : '›'}</span></button>`;
   const wotd = wordOfDay();
@@ -1528,7 +1528,7 @@ function downloadIcs() {
   const ymd = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
   const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
   const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Wordbloom Deutsch//TR', 'CALSCALE:GREGORIAN', 'BEGIN:VEVENT', `UID:wordbloom-deutsch-${Date.now()}@wordbloom`, `DTSTAMP:${stamp}`,
-    `DTSTART:${ymd}T${hh}${mm}00`, 'DURATION:PT5M', 'RRULE:FREQ=DAILY', 'SUMMARY:🌱 Wordbloom Deutsch · 3 dakikalık Almanca turu', 'DESCRIPTION:Filiz seni bekliyor! Günün turunu tamamla.',
+    `DTSTART:${ymd}T${hh}${mm}00`, 'DURATION:PT5M', 'RRULE:FREQ=DAILY', 'SUMMARY:🌱 Wordbloom Deutsch · 3 dakikalık Almanca turu', 'DESCRIPTION:Mochi seni bekliyor! Günün turunu tamamla.',
     'BEGIN:VALARM', 'TRIGGER:PT0M', 'ACTION:DISPLAY', 'DESCRIPTION:Almanca zamanı! 🌱', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
   download('wordbloom-deutsch-hatirlatici.ics', ics, 'text/calendar');
   toast('Dosyayı açıp takvimine ekle 📅');
