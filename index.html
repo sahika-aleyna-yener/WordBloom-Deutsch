@@ -87,6 +87,8 @@ h2{font-size:20px;margin:0}
 .lvlrow.on .lv{background:var(--pink);color:#fff}
 /* chips */
 .chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button.chip{cursor:pointer;border:1.5px solid transparent;background:#fff;box-shadow:var(--shadow);color:var(--text)}
+.chips button.chip.on{background:var(--pink);color:#fff}
 .chip{font-size:11px;padding:4px 9px;border-radius:999px;font-weight:700;white-space:nowrap;background:#f3eef0;color:#9b8791}
 .chip.der{background:var(--der-soft);color:var(--der)} .chip.die{background:var(--die-soft);color:var(--die)} .chip.das{background:var(--das-soft);color:var(--das)}
 .chip.new{background:#f3eef0;color:#9b8791} .chip.learn{background:var(--peach-soft);color:#e07a48} .chip.done{background:var(--mint-soft);color:#2a9c63} .chip.hard{background:var(--pink-soft);color:var(--pink)}
@@ -757,6 +759,52 @@ const YT = [
     { t: 'MrWissen2go', d: 'Güncel ve tarihi konularda ana dil hızında anlatım.', u: ytq('MrWissen2go'), tag: 'Ana dil hızı' } ] },
 ];
 
+/* izle sayfası: kategoriye ve seviyeye göre öneriler (bağlantılar YouTube aramasını ya da resmi sayfayı açar) */
+const VCAT = { kids: ['🧸', 'Çizgi film & çocuk'], series: ['🎬', 'Dizi gibi dersler'], lesson: ['👩‍🏫', 'Ders kanalları'], song: ['🎵', 'Şarkılar'], news: ['📰', 'Kolay haberler'], docu: ['🔭', 'Belgesel & bilgi'] };
+const VIDS = [
+  // çizgi film & çocuk
+  { c: 'kids', lv: ['A1'], em: '🐷', t: 'Peppa Wutz', d: 'Peppa Pig’in Almancası. Çok kısa, yavaş ve net cümleler; aile, okul, hava gibi A1 kelimeleri sürekli tekrar ediyor. Başlangıç için en iyisi.', u: ytq('Peppa Wutz Deutsch ganze Folgen'), k: 'Resmi kanal: Peppa Pig Deutsch' },
+  { c: 'kids', lv: ['A1'], em: '🐘', t: 'Die Sendung mit dem Elefanten', d: 'Okul öncesi çocuklar için WDR programı. Çok basit Almanca, şarkılar ve kısa hikâyeler.', u: ytq('Die Sendung mit dem Elefanten'), k: 'WDR' },
+  { c: 'kids', lv: ['A1'], em: '🍪', t: 'Sesamstraße', d: 'Susam Sokağı’nın Almancası. Harfler, sayılar, renkler; Krümelmonster ile eğlenceli tekrar.', u: ytq('Sesamstraße ganze Folge'), k: 'NDR' },
+  { c: 'kids', lv: ['A1', 'A2'], em: '🐶', t: 'Bluey', d: 'Avustralyalı köpek ailesinin günlük maceraları. Ev, oyun ve aile kelimeleri; bölümler 7 dakika.', u: ytq('Bluey Deutsch Offizieller Kanal'), k: 'Resmi kanal: Bluey – Deutsch' },
+  { c: 'kids', lv: ['A1', 'A2'], em: '🐾', t: 'PAW Patrol – Helfer auf vier Pfoten', d: 'Kurtarma köpekleri. Aynı kalıplar her bölümde tekrar ediyor (“Kein Job ist zu groß!”), bu yüzden kulak kolay alışıyor.', u: ytq('PAW Patrol Deutsch ganze Folge'), k: 'Nick Jr.' },
+  { c: 'kids', lv: ['A1', 'A2'], em: '🐘', t: 'Benjamin Blümchen', d: 'Konuşan fil Benjamin ve arkadaşları. Klasik Alman çocuk dizisi; anlaşılır ve yavaş.', u: ytq('Benjamin Blümchen ganze Folge'), k: 'Klasik' },
+  { c: 'kids', lv: ['A2'], em: '🧙‍♀️', t: 'Bibi Blocksberg', d: 'Küçük cadı Bibi. Günlük konuşma dili, biraz daha hızlı; A2’ye geçince ideal.', u: ytq('Bibi Blocksberg ganze Folge'), k: 'Klasik' },
+  { c: 'kids', lv: ['A2', 'B1'], em: '🧽', t: 'SpongeBob Schwammkopf', d: 'SüngerBob Almanca! Hızlı ve şakalı konuştukları için A2 sonu–B1 için uygun. Türkçesini izlediğin bölümleri seç: konuyu bildiğin için çok daha fazlasını anlarsın.', u: ytq('SpongeBob Schwammkopf Nickelodeon Deutschland'), k: 'Nickelodeon Deutschland' },
+  { c: 'kids', lv: ['A2', 'B1'], em: '🐭', t: 'Die Sendung mit der Maus', d: '1971’den beri yayında. “Sachgeschichten” bölümleri bir şeyin nasıl yapıldığını adım adım, net bir anlatımla gösteriyor.', u: ytq('DieMaus Sachgeschichte'), k: 'Resmi kanal: DieMaus (WDR)' },
+  { c: 'kids', lv: ['B1'], em: '🔍', t: 'Checker Tobi', d: 'Tobi her bölümde bir konuyu (itfaiye, uzay, çiftlik…) yerinde keşfediyor. Bol yeni kelime, net anlatım.', u: ytq('Checker Tobi ganze Folge'), k: 'KiKA / BR' },
+  // dizi gibi dersler
+  { c: 'series', lv: ['A1', 'A2', 'B1'], em: '🧑', t: 'Nicos Weg (DW)', d: 'Deutsche Welle’nin ücretsiz dizi gibi kursu. Nico’nun Almanya’daki hayatı; her bölümün alıştırmaları var.', u: 'https://learngerman.dw.com/de/nicos-weg/c-36519687', k: 'Deutsche Welle' },
+  { c: 'series', lv: ['A1', 'A2'], em: '🏠', t: 'Extr@ auf Deutsch', d: 'Öğrenciler için çekilmiş komik bir sitcom. Ev arkadaşları, aşk, alışveriş; çok anlaşılır.', u: ytq('Extra auf Deutsch Folge 1'), k: 'Sitcom' },
+  { c: 'series', lv: ['A2', 'B1'], em: '⏳', t: 'Harry – gefangen in der Zeit (DW)', d: 'Aynı günü tekrar tekrar yaşayan Harry. Macera dizisi formatında A2–B1 kursu.', u: ytq('Harry gefangen in der Zeit DW'), k: 'Deutsche Welle' },
+  { c: 'series', lv: ['B1'], em: '🍀', t: 'Jojo sucht das Glück (DW)', d: 'Brezilyalı Jojo’nun Köln’deki hayatı. Gerçek dizi gibi; B1 dinleme için çok iyi.', u: ytq('Jojo sucht das Glück DW'), k: 'Deutsche Welle' },
+  // ders kanalları
+  { c: 'lesson', lv: ['A1'], em: '🇹🇷', t: 'Almanca Kolay', d: 'Türkçe anlatımla Almanca dersleri. Gramer kafana takıldığında ideal.', u: ytq('Almanca Kolay Erhan Özdemir A1'), k: 'Türkçe anlatım' },
+  { c: 'lesson', lv: ['A1', 'A2'], em: '⚡', t: 'Learn German with Anja', d: 'Kısa, enerjik derslerle kelimeler, artikel ve günlük kalıplar.', u: ytq('Learn German with Anja A1'), k: 'Eğlenceli' },
+  { c: 'lesson', lv: ['A1', 'A2'], em: '🗺️', t: 'lingoni GERMAN', d: 'Durum odaklı (havalimanı, ofis…) sade dersler; dinleme ve kelime için birebir.', u: ytq('lingoni GERMAN A1'), k: 'Diyaloglar' },
+  { c: 'lesson', lv: ['A2'], em: '🎤', t: 'Super Easy German', d: 'Yavaş ve net konuşulan sokak röportajları, çift altyazı.', u: ytq('Super Easy German'), k: 'Gerçek Almanca' },
+  { c: 'lesson', lv: ['B1', 'B2'], em: '🎙️', t: 'Easy German', d: 'Almanya’da gerçek insanlarla röportajlar. Kulak dolgunluğu için en iyisi.', u: ytq('Easy German'), k: 'Dinleme' },
+  { c: 'lesson', lv: ['B1', 'B2'], em: '📝', t: 'Deutsch mit Marija', d: 'Goethe ve telc sınav stratejileri; tamamen Almanca.', u: ytq('Deutsch mit Marija B1'), k: 'Sınav' },
+  { c: 'lesson', lv: ['B2'], em: '💬', t: 'Deutsch mit Rieke', d: 'Deyimler ve eş anlamlı kelimeler arasındaki ince farklar.', u: ytq('Deutsch mit Rieke'), k: 'İleri kelime' },
+  { c: 'lesson', lv: ['B2'], em: '🌿', t: 'Deutsch mit Benjamin', d: 'Tamamen Almanca; gündelik dili gerçekten anlamaya yönelik.', u: ytq('Deutsch mit Benjamin'), k: 'Doğal dil' },
+  // şarkılar
+  { c: 'song', lv: ['A1'], em: '🧒', t: 'Kinderlieder zum Mitsingen', d: 'Altyazılı çocuk şarkıları: “Alle meine Entchen”, “Hänschen klein”, “Kopf, Schulter, Knie und Fuß”. Vücut, sayı ve renk kelimeleri.', u: ytq('Kinderlieder zum Mitsingen mit Text'), k: 'Sözlü' },
+  { c: 'song', lv: ['A1', 'A2'], em: '🐭', t: 'Mark Forster – Ich frag die Maus', d: 'Sendung mit der Maus’un 50. yılı için yazılan şarkı. Basit ve tekrar eden sözler.', u: ytq('Mark Forster Ich frag die Maus'), k: 'Pop' },
+  { c: 'song', lv: ['A2', 'B1'], em: '🎧', t: 'Deutsch lernen mit Musik', d: 'Sözleri ekranda olan Almanca pop şarkıları; birlikte söyle, telaffuzun gelişsin.', u: ytq('Deutsch lernen mit Musik Lyrics'), k: 'Sözlü' },
+  { c: 'song', lv: ['B1', 'B2'], em: '🎸', t: 'Almanca pop: Wincent Weiss, Clueso, AnnenMayKantereit', d: '“Lyrics” videolarını aç, sözleri takip et, bilmediğin kelimeleri Notlarım’a ekle.', u: ytq('Wincent Weiss Lyrics'), k: 'Pop' },
+  // kolay haberler
+  { c: 'news', lv: ['A2', 'B1'], em: '🧒', t: 'logo! Kindernachrichten', d: 'ZDF’nin çocuklar için haber programı. Güncel konular basit cümlelerle anlatılıyor.', u: ytq('logo! Kindernachrichten'), k: 'ZDF / KiKA' },
+  { c: 'news', lv: ['A2', 'B1'], em: '🗞️', t: 'nachrichtenleicht', d: 'Deutschlandfunk’un kolay dilde haftalık haberleri; metni ve sesi birlikte.', u: 'https://www.nachrichtenleicht.de/', k: 'Okuma + dinleme' },
+  { c: 'news', lv: ['B1'], em: '🐢', t: 'Langsam gesprochene Nachrichten (DW)', d: 'Günün haberleri yavaş okunuyor, metni de var.', u: ytq('DW Langsam gesprochene Nachrichten'), k: 'Deutsche Welle' },
+  { c: 'news', lv: ['B2'], em: '⏱️', t: 'tagesschau in 100 Sekunden', d: 'Gerçek haber dili, ama sadece 100 saniye. Her gün bir tane.', u: ytq('tagesschau in 100 Sekunden'), k: 'ARD' },
+  // belgesel & bilgi
+  { c: 'docu', lv: ['B2'], em: '🚀', t: 'Galileo', d: 'Bilim, yemek, teknoloji; hızlı ama görsellerle desteklenmiş anlatım.', u: ytq('Galileo ProSieben'), k: 'ProSieben' },
+  { c: 'docu', lv: ['B2', 'C1'], em: '🌍', t: 'Dinge Erklärt – Kurzgesagt', d: 'Bilim ve felsefe animasyonları; zengin, akademik Almanca.', u: ytq('Dinge Erklärt Kurzgesagt'), k: 'Akademik' },
+  { c: 'docu', lv: ['C1'], em: '🏛️', t: 'MrWissen2go', d: 'Güncel ve tarihi konularda ana dil hızında anlatım.', u: ytq('MrWissen2go'), k: 'Ana dil hızı' },
+  { c: 'docu', lv: ['C1'], em: '🦕', t: 'Terra X', d: 'ZDF’nin tarih ve doğa belgeselleri.', u: ytq('Terra X'), k: 'ZDF' },
+];
+let watchCat = 'all';
+
 /* ---------- görünümler ---------- */
 let view = 'home', wl = { level: 'A1', theme: '', q: '', limit: 80, tab: 'words' }, sheet = null;
 function render() {
@@ -931,7 +979,7 @@ function vHome() {
       <div style="margin:6px 0 2px;font-weight:600">${esc(wotd.t)}</div>
       ${exampleOf(wotd) ? `<div class="small muted" style="line-height:1.45">${markIn(exampleOf(wotd), wotd)}</div>` : ''}
       <div class="row-flex" style="margin-top:12px"><button class="mini" data-act="say" data-t="${esc(plainWord(wotd))}">🔊 Dinle</button><button class="mini ${isSaved(wotd.id) ? 'on' : ''}" data-act="save" data-id="${wotd.id}">${isSaved(wotd.id) ? '⭐ Notlarımda' : '☆ Notlarıma ekle'}</button></div></div>
-    <button class="card" data-act="go" data-v="watch" style="display:flex;gap:12px;align-items:center;text-align:left;width:100%"><span class="iconbtn" style="color:#e0483e;background:#ffe9e9">${IC.yt}</span><span style="flex:1"><b style="font-size:14.5px">${esc(YT.find(y => y.l === lvl).items[0].t)}</b><br><span class="small muted">İzle & dinle</span></span><span class="link">›</span></button>`;
+    <button class="card" data-act="go" data-v="watch" style="display:flex;gap:12px;align-items:center;text-align:left;width:100%"><span class="iconbtn" style="color:#e0483e;background:#ffe9e9">${IC.yt}</span><span style="flex:1"><b style="font-size:14.5px">${(() => { const f = VIDS.filter(v => v.lv.includes(lvl)); const v = f[Number(dayKey().replace(/-/g, '')) % f.length]; return v.em + ' ' + esc(v.t); })()}</b><br><span class="small muted">Bugünün video önerisi · İzle & dinle</span></span><span class="link">›</span></button>`;
   return `<div class="hello"><div>${logo()}<h1 style="margin-top:6px">${greet}${s.name ? ', ' + esc(s.name) : ''}! 👋</h1><div class="date">${now.getDate()} ${TR_MONTHS[now.getMonth()]} · Bugün yeni bir şey öğrenelim.</div></div>
       <div class="pillrow"><span class="stat-pill">🔥 ${st}</span></div></div>
     <div style="height:18px"></div>
@@ -1349,10 +1397,17 @@ function vPath() {
 
 /* --- izle --- */
 function vWatch() {
-  const lv = currentLevel();
-  const order = [...YT].sort((a, b) => (a.l === lv ? -1 : b.l === lv ? 1 : 0));
-  return `<h1>İzle & dinle</h1><p class="muted small" style="margin:6px 0 16px;line-height:1.5">Kelimeleri gerçek konuşmalarda duymak kalıcılığı artırır. Seviyene göre seçilmiş ücretsiz kaynaklar (YouTube’da açılır).</p>
-    ${order.map(g => `<div class="sec"><h2>${g.l}${g.l === lv ? ' <span class="chip hard" style="vertical-align:middle">senin seviyen</span>' : ''}</h2></div><div class="card" style="padding:4px 16px">${g.items.map(y => `<div class="yt"><span class="ico">${IC.yt}</span><div style="flex:1;min-width:0"><div class="row-flex" style="flex-wrap:wrap;gap:6px"><b style="font-size:15px">${esc(y.t)}</b><span class="chip">${esc(y.tag)}</span></div><div class="small muted" style="margin:4px 0 8px;line-height:1.45">${esc(y.d)}</div><a class="btn btn-sm btn-soft" href="${esc(y.u)}" target="_blank" rel="noopener">Aç ↗</a></div></div>`).join('')}</div>`).join('')}
+  const lv = currentLevel(), fits = v => v.lv.includes(lv);
+  const list = VIDS.filter(v => watchCat === 'all' || (watchCat === 'fit' ? fits(v) : v.c === watchCat))
+    .sort((a, b) => fits(b) - fits(a) || ALL_LEVELS.indexOf(a.lv[0]) - ALL_LEVELS.indexOf(b.lv[0]));
+  const chip = (k, t) => `<button class="chip ${watchCat === k ? 'on' : ''}" data-act="wcat" data-c="${k}" style="padding:8px 13px;font-size:13px">${t}</button>`;
+  const card = v => `<a class="pcard" href="${v.u}" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;position:relative">
+      <div class="row-flex" style="justify-content:space-between"><span class="em">${v.em}</span><span>${v.lv.map(l => `<span class="lvtag" style="${l === lv ? 'background:var(--pink);color:#fff' : ''}">${l}</span>`).join('')}</span></div>
+      <b>${esc(v.t)}</b><p>${esc(v.d)}</p><div class="small" style="margin-top:8px;display:flex;justify-content:space-between;color:var(--muted)"><span>${VCAT[v.c][0]} ${esc(v.k)}</span><span style="color:#e0483e;font-weight:700;white-space:nowrap;margin-left:8px">▶ İzle</span></div></a>`;
+  return `<div class="hello"><div><h1>İzle & dinle</h1><div class="date">Seviyene göre çizgi filmler, diziler, şarkılar ve haberler. YouTube’da açılır.</div></div><span class="stat-pill">🎬 ${VIDS.length}</span></div>
+    <div class="foryou" style="margin-top:16px"><span style="font-size:26px">💡</span><div style="flex:1;min-width:0"><b style="font-size:14.5px">Nasıl izlemeli?</b><div class="small muted" style="line-height:1.5">Ses Almanca, altyazı da <b>Almanca</b> olsun (YouTube: ⚙ → Altyazılar). Aynı bölümü 2–3 kez izle; ilkinde genel anlamı, sonra kelimeleri yakala. Türkçesini bildiğin çizgi filmler (SüngerBob, Peppa) ideal: konuyu bildiğin için çok daha fazlasını anlarsın.</div></div></div>
+    <div class="chips" style="margin:16px 0 4px;flex-wrap:wrap">${chip('fit', '⭐ Seviyeme uygun (' + lv + ')')}${chip('all', 'Tümü')}${Object.entries(VCAT).map(([k, [em, t]]) => chip(k, em + ' ' + t)).join('')}</div>
+    <div class="pgrid" style="margin-top:12px">${list.map(card).join('') || '<div class="empty">Bu filtrede video yok.</div>'}</div>
     <div class="sec"><h2>Daha fazla kelime listesi</h2></div>
     <div class="card small" style="line-height:1.8">
       <a href="https://app.almancaportali.com/almanca-a1-kelime-listesi" target="_blank" rel="noopener">Almanca Portalı · A1–C2 listeleri ↗</a><br>
@@ -1447,6 +1502,7 @@ document.addEventListener('click', e => {
     case 'delcustom': S.notes.custom = S.notes.custom.filter(c => c.cid !== d.c); save(); render(); break;
     case 'closemodal': document.querySelector('.modal-bg')?.remove(); break;
     case 'gobadges': document.querySelector('.modal-bg')?.remove(); go('badges'); break;
+    case 'wcat': watchCat = d.c; render(); break;
     case 'calm': { calM.m += +d.d; if (calM.m < 0) { calM.m = 11; calM.y--; } if (calM.m > 11) { calM.m = 0; calM.y++; } render(); break; }
     case 'pathtoggle': { const l = d.l; pathOpen[l] = !(pathOpen[l] ?? (l === currentLevel())); render(); break; }
     case 'introknown': { const it = cur(); if (!it) break; const id = it.id; S.prog[id] = { ...blank(), ...(S.prog[id] || {}), state: 'review', known: 1, s: 90, d: 3, due: Date.now() + 90 * DAY, last: Date.now(), reps: 1, wrong: 0 };
