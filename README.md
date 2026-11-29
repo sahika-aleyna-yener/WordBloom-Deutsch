@@ -10,6 +10,13 @@ Türkçe konuşanlar için Almanca kelime uygulaması. Günde birkaç dakikada, 
 - **734 cümle doldurma sorusu**
 - **100 konuşma kalıbı** ve soru sözcükleri
 
+## Kurs yapısı
+
+- **Seviyeler:** A1 → A2 → B1 (B2 ve C1 yakında). Bir seviyenin tüm kelimeleri görülünce sonraki seviye açılır.
+- **Bölümler:** her seviye 13–25 kelimelik konulara bölünmüştür (A1: 75, A2: 44, B1: 42 bölüm). Kelimeler bu sırayla gelir, hiçbiri atlanmaz.
+- **Öğrenilmemiş kelime sorulmaz:** cümle doldurma ve artikel oyunu yalnızca daha önce tanıtılmış kelimeleri sorar; yeterince yoksa önce yenisini tanıtır.
+- **İlerleme:** ana sayfada her seviyeden kaç kelime bildiğin ve kaçının öğrenme aşamasında olduğu görünür.
+
 ## Özellikler
 
 - **Günün turu (~3 dk):** tekrarlar ve yeni kelimeler karışık gelir. Tek turda en fazla 20 tekrar olur, yığılma yaşanmaz.
