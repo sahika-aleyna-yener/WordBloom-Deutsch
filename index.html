@@ -181,6 +181,98 @@ select.input{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xml
 .confetti{position:fixed;inset:0;pointer-events:none;z-index:70;overflow:hidden}
 .confetti i{position:absolute;top:-20px;width:9px;height:14px;border-radius:3px;animation:fall 1.8s ease-in forwards}
 @keyframes fall{to{transform:translateY(105vh) rotate(540deg);opacity:.8}}
+/* ---- pano ---- */
+.dash{display:block}
+.dash .side>*+*{margin-top:16px}
+.hello{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.date{font-size:13px;color:var(--muted);margin-top:4px}
+.pillrow{display:flex;gap:8px;align-items:center}
+.stat-pill{display:inline-flex;align-items:center;gap:6px;background:#fff;border-radius:999px;padding:8px 13px;font-weight:800;font-size:14px;box-shadow:var(--shadow)}
+.banner2{position:relative;overflow:hidden;border-radius:28px;padding:22px 22px 20px;background:linear-gradient(125deg,#ffd0e1 0%,#ffe6ef 45%,#ece6ff 100%);box-shadow:var(--shadow);display:flex;gap:10px;align-items:center;border:1px solid rgba(255,255,255,.9);min-height:190px}
+.banner2:before{content:'';position:absolute;width:260px;height:260px;border-radius:50%;right:-70px;top:-90px;background:radial-gradient(circle,rgba(255,255,255,.8),rgba(255,255,255,0) 70%)}
+.banner2 .txt{flex:1;position:relative;z-index:1;min-width:0}
+.banner2 .art{width:150px;flex:none;position:relative;z-index:1;margin:-10px -6px -14px 0}
+.banner2 h2{font-size:25px;line-height:1.15}
+.spark{position:absolute;color:#fff;font-size:18px;opacity:.9;z-index:1}
+.cont{display:flex;gap:14px;align-items:center;padding:14px}
+.cont .thumb{width:62px;height:62px;border-radius:18px;display:grid;place-items:center;font-family:var(--serif);font-size:22px;color:#fff;flex:none;background:linear-gradient(145deg,#ff9fbf,#f06f9c);box-shadow:0 10px 20px -10px rgba(240,111,156,.9)}
+.plan{display:grid;gap:10px}
+.plan button{display:flex;gap:14px;align-items:center;text-align:left;border-radius:22px;padding:14px;border:1.5px solid transparent;transition:transform .12s;width:100%}
+.plan button:hover{transform:translateY(-2px)}
+.plan .pic{width:56px;height:56px;border-radius:17px;display:grid;place-items:center;font-size:26px;flex:none;background:#fff;box-shadow:0 8px 16px -10px rgba(0,0,0,.25)}
+.plan b{font-size:17px;display:block} .plan .meta{font-size:12.5px;color:var(--muted);margin-top:4px}
+.plan .go{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:800;flex:none;background:#fff}
+.plan .p1{background:#e9f7ef;border-color:#cdeedb} .plan .p1 b{color:#21865a}
+.plan .p2{background:#eaf2ff;border-color:#d3e3ff} .plan .p2 b{color:#2f6fd0}
+.plan .p3{background:#fff6e5;border-color:#ffe6b8} .plan .p3 b{color:#d98a12}
+.plan .ok .go{background:#38b277;color:#fff}
+.rings{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.ringcard{border-radius:22px;padding:14px 8px 12px;text-align:center;color:#fff;box-shadow:var(--shadow)}
+.ringcard .rl{font-size:12.5px;font-weight:700;opacity:.95;margin-bottom:6px}
+.ringcard svg{width:78px;height:78px;display:block;margin:0 auto}
+.ringcard .rs{font-size:11.5px;opacity:.9;margin-top:4px}
+.rc1{background:linear-gradient(160deg,#f68fb1,#e2648f)} .rc2{background:linear-gradient(160deg,#a291f6,#7f6ce8)} .rc3{background:linear-gradient(160deg,#ffb27e,#f48c55)}
+.chart{width:100%;height:auto;display:block}
+.wbars{display:flex;gap:8px;align-items:stretch;height:150px}
+.wb{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
+.wt{flex:1;width:100%;max-width:38px;background:#f8eef2;border-radius:10px;display:flex;align-items:flex-end;overflow:hidden}
+.wn{display:flex;align-items:flex-end;width:100%;background:#ffc3d6;border-radius:10px}
+.wo{display:block;width:100%;background:#f48db0;border-radius:10px}
+.wb.td .wn{background:linear-gradient(#ffb3cc,#ff9bbd)} .wb.td .wo{background:#f06f9c}
+.wv{font-size:11px;font-weight:700;color:#a08c96;height:14px} .wd{font-size:11.5px;font-weight:600;color:#a08c96}
+.wb.td .wv,.wb.td .wd{color:var(--pink);font-weight:800}
+.calhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.calhead b{font-family:var(--serif);font-weight:500;font-size:18px}
+.mcal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.mcal .dn{font-size:11px;color:var(--muted);text-align:center;font-weight:700;padding-bottom:2px}
+.mcal .c{aspect-ratio:1;border-radius:10px;display:grid;place-items:center;font-size:12px;font-weight:600;background:#f6edf1;color:#b9a5af;position:relative}
+.mcal .c.l1{background:#ffe0ea;color:#c4587f} .mcal .c.l2{background:#ffbcd2;color:#a83763} .mcal .c.l3{background:#f793b5;color:#fff} .mcal .c.l4{background:#e5578a;color:#fff}
+.mcal .c.fz{background:#dbe9ff;color:#3f82e0} .mcal .c.today{outline:2px solid var(--pink);outline-offset:1px} .mcal .c.out{visibility:hidden} .mcal .c.fut{opacity:.45}
+.legend{display:flex;gap:6px;align-items:center;font-size:11px;color:var(--muted);margin-top:10px;justify-content:flex-end}
+.legend i{width:12px;height:12px;border-radius:4px;display:inline-block}
+.weekchk{display:flex;justify-content:space-between;margin-top:12px}
+.weekchk span{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;color:var(--muted);font-weight:600}
+.weekchk i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;background:#f3e8ee;color:#fff}
+.weekchk i.on{background:var(--pink)} .weekchk i.fz{background:#8ec5ff}
+.wotd{background:linear-gradient(140deg,#f2edff,#fff0f6);border-radius:24px;padding:18px;box-shadow:var(--shadow);position:relative;overflow:hidden;border:1px solid #fff}
+.wotd .big{font-family:var(--serif);font-size:30px;line-height:1.1}
+.wotd .gift{position:absolute;right:14px;top:12px;font-size:34px;opacity:.9}
+.mini{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;padding:7px 11px;border-radius:999px;background:#fff;box-shadow:var(--shadow)}
+.mini.on{background:#fff3c4;color:#b07a00}
+/* not defteri */
+.note-add{display:flex;gap:8px}
+.sugg{background:#fff;border-radius:16px;box-shadow:var(--shadow);margin-top:6px;overflow:hidden}
+.sugg button{display:flex;width:100%;justify-content:space-between;align-items:center;gap:10px;padding:11px 14px;border-bottom:1px solid var(--line);text-align:left}
+.sugg button:last-child{border:0}
+.nrow{padding:14px 2px;border-bottom:1px solid var(--line)}
+.nrow:last-child{border:0}
+.nrow textarea,.memo{width:100%;border:1.5px dashed #ecd9e2;background:#fffafc;border-radius:12px;padding:8px 10px;font:inherit;font-size:13.5px;resize:vertical;min-height:38px;outline:none;margin-top:8px;color:var(--text)}
+.nrow textarea:focus,.memo:focus{border-style:solid;border-color:var(--pink-2)}
+.memo{min-height:120px;border-style:solid}
+.x{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:var(--muted);background:#f6eef2;flex:none;font-weight:700}
+.star{position:absolute;right:14px;top:14px;font-size:13px}
+.nav .brand,.nav .dsk{display:none}
+.nav .play span{display:none}
+.nav .navfoot{display:none}
+@media (min-width:980px){
+  body{background-attachment:fixed}
+  .nav{left:0;top:0;bottom:0;transform:none;width:236px;border-radius:0 30px 30px 0;flex-direction:column;justify-content:flex-start;align-items:stretch;padding:26px 16px;gap:4px;box-shadow:8px 0 40px -20px rgba(200,100,140,.35)}
+  .nav .brand{display:flex;padding:0 10px 18px;order:-2}
+  .nav .dsk{display:flex}
+  .nav button{flex-direction:row;font-size:14.5px;padding:12px 14px;gap:12px;justify-content:flex-start;min-width:0;border-radius:16px;color:#a7929d}
+  .nav button.on{background:var(--pink-soft);color:var(--pink)}
+  .nav .play{width:auto;height:auto;min-width:0;border-radius:18px;margin:0 0 14px;border:0;padding:14px;justify-content:center;order:-1}
+  .nav .play span{display:inline} .nav .play svg{width:16px;height:16px}
+  .nav .navfoot{margin-top:auto;display:block}
+  .nav .navfoot svg{width:84px;height:auto;display:block;margin:0 auto}
+  .app{max-width:1120px;margin-left:236px;margin-right:auto;padding:30px 36px 60px}
+  .app.narrow{max-width:640px;margin-left:max(236px,calc(50% - 320px + 118px))}
+  .dash{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:24px;align-items:start}
+  .dash .side{position:sticky;top:24px}
+  h1{font-size:32px}
+  .tiles{grid-template-columns:repeat(4,1fr)}
+  .toast{bottom:30px;left:calc(50% + 118px)}
+}
 @media (max-width:400px){.word{font-size:36px}.hero .mascot{width:100px}.tile{min-height:96px}}
 </style>
 </head>
@@ -219,7 +311,9 @@ function load() {
   try { S = JSON.parse(localStorage.getItem(LS_KEY)); } catch { S = null; }
   if (!S || typeof S !== 'object' || !S.prog) S = freshState();
   S.settings = { ...DEF, ...(S.settings || {}) }; S.days = S.days || {}; S.frozen = S.frozen || {};
+  fixNotes();
 }
+function fixNotes() { S.notes = S.notes || {}; S.notes.saved = S.notes.saved || {}; S.notes.custom = S.notes.custom || []; S.notes.memo = S.notes.memo || ''; }
 let saveWarned = false;
 function save() {
   try { localStorage.setItem(LS_KEY, JSON.stringify(S)); }
@@ -458,6 +552,15 @@ function startSession(kind, extra = {}) {
     title = U.u;
   } else if (kind === 'hard') {
     items = hardIds().slice(0, 10).map(id => quizFor(id, false)); title = 'Zor kelimeler';
+  } else if (kind === 'notes') {
+    const ids = shuffle(Object.keys(S.notes.saved).map(Number)).slice(0, 15);
+    for (const id of ids) { if (isSeen(id)) items.push(quizFor(id, false)); else items.push({ t: 'intro', id }, { t: 'mc', id }); }
+    for (const c of shuffle(S.notes.custom.slice()).slice(0, Math.max(0, 15 - ids.length))) items.push({ t: 'cflash', cid: c.cid, practice: true });
+    items = shuffle(items.filter(x => x.t !== 'mc' || true)); // intro'dan sonra mc gelsin diye aşağıda düzenlenir
+    // intro ile mc sırasını koru
+    const fixed = []; const pend = new Map();
+    for (const it of items) { if (it.t === 'intro') { fixed.push(it); const m = pend.get(it.id); if (m) { fixed.push(m); pend.delete(it.id); } } else if (it.t === 'mc' && !isSeen(it.id) && !fixed.some(x => x.t === 'intro' && x.id === it.id)) pend.set(it.id, it); else fixed.push(it); }
+    items = fixed.concat([...pend.values()]); title = 'Notlarım';
   } else if (kind === 'artikel') {
     const seen = shuffle(COURSE.filter(id => isSeen(id) && isNoun(W[id]) && !W[id].po)).slice(0, 15);
     items = seen.map(id => ({ t: 'art', id }));
@@ -490,7 +593,7 @@ function answer(ok, extra = {}) {
     if (it.id != null && !it.practice) grade(it.id, ok);
     else if (it.practice) { const dk = dayKey(); const d = S.days[dk] || (S.days[dk] = { n: 0, ok: 0, nw: 0 }); d.n++; if (ok) d.ok++; if (!ok && it.id != null && S.prog[it.id]) { S.prog[it.id].wrong = (S.prog[it.id].wrong || 0) + 1; } save(); }
     if (!ok) { // bilmediğini 3 kart sonra tekrar sor
-      const again = it.t === 'cloze' || it.t === 'art' || it.t === 'phrase' ? { ...it, again: true } : { t: it.t === 'mc' ? 'mc' : 'rev', id: it.id, again: true, practice: it.practice };
+      const again = it.t === 'cloze' || it.t === 'art' || it.t === 'phrase' || it.t === 'cflash' ? { ...it, again: true } : { t: it.t === 'mc' ? 'mc' : 'rev', id: it.id, again: true, practice: it.practice };
       SES.items.splice(Math.min(SES.i + 3, SES.items.length), 0, again);
     }
     beep(ok);
@@ -534,6 +637,8 @@ const IC = {
   back: '<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',
   spk: '<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 9.5a3.5 3.5 0 0 1 0 5M19 7a7 7 0 0 1 0 10"/></svg>',
   search: '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>',
+  map: '<svg viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>',
+  note: '<svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h5"/></svg>',
   yt: '<svg viewBox="0 0 24 24"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15V9l5.2 3z"/></svg>',
 };
 const spkBtn = (text, cls = '') => `<button class="iconbtn speak ${cls}" data-act="say" data-t="${esc(text)}" aria-label="Dinle">${IC.spk}</button>`;
@@ -571,8 +676,9 @@ const YT = [
 let view = 'home', wl = { level: 'A1', theme: '', q: '', limit: 80, tab: 'words' }, sheet = null;
 function render() {
   if (!S.onboarded && view !== 'session' && view !== 'done') view = 'welcome';
-  const V = { welcome: vWelcome, home: vHome, session: vSession, done: vDone, words: vWords, watch: vWatch, me: vMe, path: vPath };
+  const V = { welcome: vWelcome, home: vHome, session: vSession, done: vDone, words: vWords, watch: vWatch, me: vMe, path: vPath, notes: vNotes };
   $('#app').innerHTML = (V[view] || vHome)();
+  $('#app').className = 'app' + (['session', 'done', 'welcome'].includes(view) ? ' narrow' : '');
   const nav = $('#nav');
   if (view === 'session' || view === 'done' || view === 'welcome') { nav.style.display = 'none'; }
   else { nav.style.display = 'flex'; nav.innerHTML = navHtml(); }
@@ -581,8 +687,17 @@ function render() {
 }
 function go(v) { view = v; render(); window.scrollTo({ top: 0 }); }
 function navHtml() {
-  const b = (v, ic, t) => `<button class="${view === v ? 'on' : ''}" data-act="go" data-v="${v}">${ic}<span>${t}</span></button>`;
-  return b('home', IC.home, 'Bugün') + b('words', IC.words, 'Kelimeler') + `<button class="play" data-act="start" data-k="daily" aria-label="Günün turunu başlat">${IC.play}</button>` + b('watch', IC.tv, 'İzle') + b('me', IC.me, 'Ben');
+  const on = v => view === v || (v === 'home' && view === 'path' && false) ? 'on' : '';
+  const b = (v, ic, t, cls = '') => `<button class="${on(v)} ${cls}" data-act="go" data-v="${v}">${ic}<span>${t}</span></button>`;
+  return `<div class="brand">${logo()}</div>`
+    + b('home', IC.home, 'Bugün')
+    + b('path', IC.map, 'Bölümler', 'dsk')
+    + b('words', IC.words, 'Kelimeler')
+    + `<button class="play" data-act="start" data-k="daily" aria-label="Günün turunu başlat">${IC.play}<span>Günün turu</span></button>`
+    + b('notes', IC.note, 'Notlarım')
+    + b('watch', IC.tv, 'İzle', 'dsk')
+    + b('me', IC.me, 'Ben')
+    + `<div class="navfoot"><div class="card" style="padding:14px;text-align:center"><div style="width:70px;margin:0 auto">${mascot(plantLevel(), today().n > 0 ? 'happy' : 'normal')}</div><b class="small">🔥 ${streak()} günlük seri</b><div class="small muted" style="margin-top:2px">${learnedCount()} kelime biliyorsun</div></div></div>`;
 }
 const logo = () => `<div class="logo"><span class="flagbar"><i style="background:#2b2b2b"></i><i style="background:#dd2b2b"></i><i style="background:#f4c430"></i></span>Wordbloom Deutsch</div>`;
 
@@ -599,11 +714,50 @@ function vWelcome() {
     <p class="small muted" style="margin-top:14px">İlerlemen yalnızca bu tarayıcıda saklanır.</p></div>`;
 }
 
+/* --- grafikler --- */
+function ringSvg(pct, track = 'rgba(255,255,255,.35)', col = '#fff', label = '') {
+  const r = 38, c = 2 * Math.PI * r, d = Math.max(0, Math.min(100, pct)) / 100 * c;
+  return `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="${r}" fill="none" stroke="${track}" stroke-width="11"/><circle cx="50" cy="50" r="${r}" fill="none" stroke="${col}" stroke-width="11" stroke-linecap="round" stroke-dasharray="${d} ${c}" transform="rotate(-90 50 50)"/><text x="50" y="${label ? 52 : 57}" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="${label ? 22 : 24}" fill="${col}">${esc(label || Math.round(pct) + '%')}</text></svg>`;
+}
+const TR_DAYS = ['Pz', 'Pt', 'Sa', 'Ça', 'Pe', 'Cu', 'Ct'];
+const TR_MONTHS = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+function weekData() { const out = []; for (let i = 6; i >= 0; i--) { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - i); const k = dayKey(d.getTime()); const x = S.days[k] || {}; out.push({ k, d, n: x.n || 0, ok: x.ok || 0, nw: x.nw || 0, today: i === 0, fz: !!S.frozen[k] }); } return out; }
+function weekChart() {
+  const data = weekData(); const max = Math.max(10, ...data.map(x => x.n));
+  const tot = data.reduce((a, x) => a + x.n, 0), ok = data.reduce((a, x) => a + x.ok, 0), nw = data.reduce((a, x) => a + x.nw, 0);
+  const cols = data.map(x => `<div class="wb ${x.today ? 'td' : ''}"><span class="wv">${x.n || ''}</span><div class="wt"><i class="wn" style="height:${x.n ? Math.max(6, x.n / max * 100) : 0}%"><i class="wo" style="height:${x.n ? Math.min(100, x.ok / x.n * 100) : 0}%"></i></i></div><span class="wd">${TR_DAYS[x.d.getDay()]}</span></div>`).join('');
+  return `<div class="row-flex" style="justify-content:space-between;margin-bottom:10px"><div><b style="font-size:15px">${tot} cevap</b><div class="small muted">${nw} yeni kelime · %${tot ? Math.min(100, Math.round(ok / tot * 100)) : 0} doğru</div></div><div class="legend" style="margin:0"><i style="background:#ffc3d6"></i>cevap <i style="background:#f06f9c;margin-left:6px"></i>doğru</div></div>
+    <div class="wbars">${cols}</div>`;
+}
+let calM = null;
+function monthCal() {
+  const now = new Date(); if (!calM) calM = { y: now.getFullYear(), m: now.getMonth() };
+  const first = new Date(calM.y, calM.m, 1, 12), days = new Date(calM.y, calM.m + 1, 0).getDate(), pad = (first.getDay() + 6) % 7;
+  let cells = ['Pt', 'Sa', 'Ça', 'Pe', 'Cu', 'Ct', 'Pz'].map(d => `<span class="dn">${d}</span>`).join('');
+  for (let i = 0; i < pad; i++) cells += `<span class="c out"></span>`;
+  let active = 0, sum = 0;
+  for (let d = 1; d <= days; d++) {
+    const dt = new Date(calM.y, calM.m, d, 12), k = dayKey(dt.getTime()), x = S.days[k], n = x ? x.n : 0;
+    if (n) { active++; sum += n; }
+    const lv = !n ? '' : n < 10 ? 'l1' : n < 20 ? 'l2' : n < 40 ? 'l3' : 'l4';
+    const cls = [lv, S.frozen[k] && !n ? 'fz' : '', k === dayKey() ? 'today' : '', dt > now ? 'fut' : ''].join(' ');
+    cells += `<span class="c ${cls}" title="${dt.toLocaleDateString('tr-TR')}${n ? ' · ' + n + ' cevap' : S.frozen[k] ? ' · seri donduruldu' : ''}">${S.frozen[k] && !n ? '❄' : d}</span>`;
+  }
+  return `<div class="calhead"><button class="iconbtn" style="width:34px;height:34px" data-act="calm" data-d="-1">${IC.back}</button><div class="center"><b>${TR_MONTHS[calM.m]} ${calM.y}</b><div class="small muted">${active} gün çalıştın · ${sum} cevap</div></div><button class="iconbtn" style="width:34px;height:34px;transform:scaleX(-1)" data-act="calm" data-d="1">${IC.back}</button></div>
+    <div class="mcal">${cells}</div>
+    <div class="legend">az <i style="background:#ffe0ea"></i><i style="background:#ffbcd2"></i><i style="background:#f793b5"></i><i style="background:#e5578a"></i> çok · <i style="background:#dbe9ff"></i> donduruldu</div>`;
+}
+function wordOfDay() {
+  const lv = currentLevel(); const pool = COURSE.filter(id => W[id].l === lv && W[id].x);
+  const seed = Number(dayKey().replace(/-/g, '')); const id = pool[seed % pool.length]; return W[id];
+}
+const isSaved = id => !!(S.notes && S.notes.saved && S.notes.saved[id]);
+
 function vHome() {
   const s = S.settings, t = today(), st = streak(), goal = s.goal;
-  const pct = Math.min(100, Math.round(t.n / goal * 100));
-  const due = dueIds(200).length, newLeft = Math.max(0, s.newPerDay - introducedToday());
-  const h = new Date().getHours(), greet = h < 5 ? 'İyi geceler' : h < 12 ? 'Günaydın' : h < 18 ? 'İyi günler' : 'İyi akşamlar';
+  const goalPct = Math.min(100, Math.round(t.n / goal * 100));
+  const dueN = dueIds(200).length, due20 = Math.min(dueN, 20), newLeft = Math.max(0, s.newPerDay - introducedToday());
+  const now = new Date(), h = now.getHours(), greet = h < 5 ? 'İyi geceler' : h < 12 ? 'Günaydın' : h < 18 ? 'İyi günler' : 'İyi akşamlar';
   const yk = (() => { const d = new Date(); d.setDate(d.getDate() - 1); return dayKey(d.getTime()); })();
   const thirsty = t.n === 0 && !practiced(yk) && Object.keys(S.days).length > 0;
   const mood = t.n > 0 ? 'happy' : thirsty ? 'thirsty' : 'normal';
@@ -611,41 +765,74 @@ function vHome() {
   let banner = '';
   if (state.frozeNow) banner = `<div class="banner"><span style="font-size:20px">❄️</span><div style="flex:1">Dün ara verdin ama dert değil: bu haftanın <b>seri dondurma hakkını</b> kullandım, serin devam ediyor.</div></div>`;
   else if (away) banner = `<div class="banner warm"><span style="font-size:20px">👋</span><div style="flex:1"><b>Tekrar hoş geldin!</b> Filiz seni özlemiş. Kaldığın yerden sadece 1 dakikalık bir tur?</div><button class="btn btn-sm btn-white" data-act="start" data-k="quick">Hızlı tur</button></div>`;
+  const cu = currentUnit(), cuSeen = cu.ids.filter(isSeen).length, cuPct = Math.round(cuSeen / cu.ids.length * 100);
+  const lvUnits = UNITS.filter(u => u.l === cu.l), cuN = lvUnits.indexOf(cu) + 1;
+  const lvl = currentLevel(), lvTot = levelIds(lvl).length, lvKnown = learnedCount(lvl);
+  let acc7n = 0, acc7ok = 0; weekData().forEach(x => { acc7n += x.n; acc7ok += x.ok; });
   const goalMet = t.n >= goal;
-  let heroTxt;
-  if (goalMet) heroTxt = `<span class="pill">🔥 ${st} günlük seri</span><h2 style="margin:12px 0 4px;font-size:23px">Bugünlük hedef tamam!</h2><p class="small" style="margin:0 0 14px;opacity:.75">Filiz çok mutlu. İstersen bonus tur yapabilirsin.</p><button class="btn btn-white" data-act="start" data-k="daily">Bonus tur →</button>`;
-  else if (thirsty) heroTxt = `<span class="pill">💧 Filiz susadı</span><h2 style="margin:12px 0 4px;font-size:23px">Bir turla canlandır</h2><p class="small" style="margin:0 0 14px;opacity:.75">Sadece birkaç dakika, ${due ? due + ' tekrar' : ''}${due && newLeft ? ' + ' : ''}${newLeft ? newLeft + ' yeni kelime' : ''}.</p><button class="btn btn-white" data-act="start" data-k="daily">Günün turu →</button>`;
-  else heroTxt = `<span class="pill">🔥 ${st} günlük seri</span><h2 style="margin:12px 0 4px;font-size:23px">Günün turu ≈ 3 dk</h2><p class="small" style="margin:0 0 14px;opacity:.75">${due ? Math.min(due, 20) + ' tekrar' : 'Tekrar yok'}${newLeft ? ' · ' + newLeft + ' yeni kelime' : ''}</p><button class="btn btn-white" data-act="start" data-k="daily">Başla →</button>`;
-  const hard = hardIds().length;
+  const heroTitle = goalMet ? 'Bugünlük hedef tamam! 🎉' : thirsty ? 'Filiz susadı 💧' : 'Bir bölüm daha yaklaştın!';
+  const heroSub = goalMet ? 'Harika gidiyorsun. İstersen bonus turla serini parlat.' : thirsty ? 'Kısa bir turla canlandır; sadece birkaç dakika.' : `Bugün ${due20 ? due20 + ' tekrar' : ''}${due20 && newLeft ? ' + ' : ''}${newLeft ? newLeft + ' yeni kelime' : ''}${!due20 && !newLeft ? 'bonus kelimeler' : ''} seni bekliyor.`;
+  const planBtn = (cls, pic, title, desc, meta, act, k, done) => `<button class="${cls} ${done ? 'ok' : ''}" data-act="${act}" ${k}><span class="pic">${pic}</span><span style="flex:1;min-width:0"><b>${title}</b><span class="small" style="display:block;margin-top:2px">${desc}</span><span class="meta">${meta}</span></span><span class="go">${done ? '✓' : '›'}</span></button>`;
+  const wotd = wordOfDay();
   const lvlRows = ALL_LEVELS.map(l => {
-    const st = levelState(l);
-    if (st === 'soon') return `<div class="lvlrow"><span class="lv" style="opacity:.45">${l}</span><div style="flex:1"><div class="row-flex" style="justify-content:space-between"><b style="font-size:14px">${LV_NAME[l]}</b><span class="small muted">🔒 yakında</span></div><div class="small muted" style="margin-top:3px">Kelime listesi eklenince açılacak</div></div></div>`;
+    const stt = levelState(l);
+    if (stt === 'soon') return `<div class="lvlrow"><span class="lv" style="opacity:.45">${l}</span><div style="flex:1"><div class="row-flex" style="justify-content:space-between"><b style="font-size:14px">${LV_NAME[l]}</b><span class="small muted">🔒 yakında</span></div></div></div>`;
     const tot = levelIds(l).length, n = learnedCount(l), seen = seenCount(l), pct = Math.floor(n / tot * 100);
-    const badge = st === 'done' ? '✅ tamamlandı' : st === 'current' ? `%${pct}` : st === 'locked' ? '🔒' : `%${pct}`;
-    const sub = st === 'locked' ? `${LEVELS[LEVELS.indexOf(l) - 1]} bitince açılır` : `<b style="color:var(--text)">${n}</b> / ${tot} kelime biliyorsun${seen > n ? ` · ${seen - n} öğreniliyor` : ''}`;
-    return `<button class="lvlrow ${st === 'current' ? 'on' : ''}" data-act="go" data-v="path" style="width:100%;text-align:left"><span class="lv" style="${st === 'locked' ? 'opacity:.45' : ''}">${l}</span><div style="flex:1;min-width:0"><div class="row-flex" style="justify-content:space-between"><b style="font-size:14px">${LV_NAME[l]}</b><span class="small muted">${badge}</span></div><div class="small muted" style="margin-top:3px">${sub}</div>${st !== 'locked' ? `<div class="bar" style="margin-top:6px"><i style="width:${Math.max(n ? 2 : 0, n / tot * 100)}%"></i></div>` : ''}</div></button>`;
+    return `<button class="lvlrow ${stt === 'current' ? 'on' : ''}" data-act="go" data-v="path" style="width:100%;text-align:left"><span class="lv" style="${stt === 'locked' ? 'opacity:.45' : ''}">${l}</span><div style="flex:1;min-width:0"><div class="row-flex" style="justify-content:space-between"><b style="font-size:14px">${LV_NAME[l]}</b><span class="small muted">${stt === 'done' ? '✅' : stt === 'locked' ? '🔒' : '%' + pct}</span></div><div class="small muted" style="margin-top:3px">${stt === 'locked' ? LEVELS[LEVELS.indexOf(l) - 1] + ' bitince açılır' : `<b style="color:var(--text)">${n}</b> / ${tot} kelime biliyorsun${seen > n ? ' · ' + (seen - n) + ' öğreniliyor' : ''}`}</div>${stt !== 'locked' ? `<div class="bar" style="margin-top:6px"><i style="width:${Math.max(n ? 2 : 0, n / tot * 100)}%"></i></div>` : ''}</div></button>`;
   }).join('');
-  const cu = currentUnit(), cuSeen = cu.ids.filter(isSeen).length, cuN = UNITS.filter(u => u.l === cu.l).indexOf(cu) + 1, cuT = UNITS.filter(u => u.l === cu.l).length;
-  return `<div class="row-flex" style="justify-content:space-between;align-items:flex-start">
-      <div>${logo()}<h1 style="margin-top:6px">${greet}${s.name ? ', ' + esc(s.name) : ''}!</h1>
-      <p class="muted small" style="margin:6px 0 0">${learnedCount()} kelime biliyorsun · seviye ${currentLevel()}</p></div>
-      <div class="ring" style="--p:${pct}" title="Günlük hedef"><span>${Math.min(t.n, goal)}/${goal}</span></div></div>
-    <div style="height:16px"></div>${banner}
-    <div class="hero pop"><div class="txt">${heroTxt}</div><div class="mascot">${mascot(plantLevel(), mood)}</div></div>
+  const wk = weekData();
+  const main = `
+    ${banner}
+    <div class="banner2 pop"><span class="spark" style="left:58%;top:16px">✦</span><span class="spark" style="right:22px;bottom:30px;font-size:13px">✦</span>
+      <div class="txt"><span class="pill">${cu.l} · Bölüm ${cuN}/${lvUnits.length}</span><h2 style="margin:12px 0 6px">${heroTitle}</h2><p class="small" style="margin:0 0 14px;opacity:.78;line-height:1.45">${heroSub}</p>
+      <button class="btn btn-pink" data-act="start" data-k="daily">${goalMet ? 'Bonus tur' : 'Öğrenmeye devam et'} →</button></div>
+      <div class="art">${mascot(plantLevel(), mood)}</div></div>
+
+    <div class="sec"><h2>Kaldığın yer</h2><button class="link" data-act="go" data-v="path">Tüm bölümler ›</button></div>
+    <button class="card cont" data-act="unit" data-u="${cu.i}" style="width:100%;text-align:left"><span class="thumb">${cu.l}</span><span style="flex:1;min-width:0"><b style="font-size:16px">${esc(cu.u)}</b><span class="small muted" style="display:block;margin:2px 0 8px">Bölüm ${cuN} · ${cuSeen}/${cu.ids.length} kelime</span><span class="bar" style="display:block"><i style="width:${Math.max(cuSeen ? 3 : 0, cuPct)}%"></i></span></span><span class="btn btn-sm btn-pink">▶ Başla</span></button>
+
+    <div class="sec"><h2>Bugünün planı</h2><span class="small muted">≈ ${Math.max(2, Math.round((newLeft * 3 + due20) * 0.12))} dk</span></div>
+    <div class="plan">
+      ${planBtn('p1', '🌱', 'Yeni kelimeler', newLeft ? `${newLeft} yeni kelime öğren` : 'Bugünün yeni kelimeleri tamam', `📗 ${s.newPerDay} kelime/gün · ⏱ ${Math.max(1, newLeft)} dk`, 'start', 'data-k="daily"', !newLeft)}
+      ${planBtn('p2', '🔁', 'Tekrar', dueN ? `${due20} kelimeyi pekiştir` : 'Bekleyen tekrar yok', `🧠 aralıklı tekrar · ⏱ ${Math.max(1, Math.round(due20 * .2))} dk`, 'start', 'data-k="daily"', !dueN)}
+      ${planBtn('p3', '✍️', 'Pratik', 'Cümle doldur', '✅ 10 soru · ⏱ 4 dk', 'start', 'data-k="cloze"', false)}
+    </div>
+
+    <div class="sec"><h2>İstatistikler</h2><button class="link" data-act="go" data-v="me">Detay ›</button></div>
+    <div class="rings">
+      <div class="ringcard rc1"><div class="rl">Günlük hedef</div>${ringSvg(goalPct)}<div class="rs">${Math.min(t.n, goal)} / ${goal} soru</div></div>
+      <div class="ringcard rc2"><div class="rl">Doğruluk</div>${ringSvg(acc7n ? Math.min(100, acc7ok / acc7n * 100) : 0, 'rgba(255,255,255,.35)', '#fff', acc7n ? '' : '–')}<div class="rs">son 7 gün</div></div>
+      <div class="ringcard rc3"><div class="rl">${lvl} seviyesi</div>${ringSvg(lvKnown / lvTot * 100, 'rgba(255,255,255,.35)', '#fff', Math.floor(lvKnown / lvTot * 100) + '%')}<div class="rs">${lvKnown} / ${lvTot}</div></div>
+    </div>
+
+    <div class="sec"><h2>Bu hafta</h2></div>
+    <div class="card">${weekChart()}</div>
+
+    <div class="sec"><h2>Kelime bilgim</h2><button class="link" data-act="go" data-v="path">Bölümler ›</button></div>
+    <div class="card"><div class="row-flex" style="justify-content:space-between;align-items:flex-end"><div><div class="serif" style="font-size:34px;line-height:1">${learnedCount()}</div><div class="small muted" style="margin-top:4px">kelime biliyorsun</div></div><div style="text-align:right"><div class="serif" style="font-size:22px;line-height:1">${seenCount() - learnedCount()}</div><div class="small muted" style="margin-top:4px">öğreniliyor</div></div></div><div style="height:6px"></div>${lvlRows}</div>
+
     <div class="sec"><h2>Kısa modlar</h2></div>
     <div class="tiles">
       <button class="tile" data-act="start" data-k="quick"><span class="em" style="background:var(--pink-soft)">⚡</span><b>Hızlı tur</b><small>1 dakika, 5 soru</small></button>
-      <button class="tile" data-act="start" data-k="artikel"><span class="em" style="background:var(--der-soft)">🎯</span><b>Artikel oyunu</b><small>der · die · das refleksi</small></button>
-      <button class="tile" data-act="start" data-k="cloze"><span class="em" style="background:var(--lav-soft)">✍️</span><b>Cümle doldur</b><small>Kelimeyi cümlede yaz</small></button>
-      <button class="tile" data-act="start" data-k="hard"><span class="em" style="background:var(--peach-soft)">🔁</span><b>Zor kelimeler</b><small>${hard ? hard + ' kelime bekliyor' : 'Şimdilik yok 🎉'}</small></button>
-    </div>
-    <div class="sec"><h2>İlerlemem</h2><button class="link" data-act="go" data-v="path">Bölümler ›</button></div>
-    <div class="card"><div class="row-flex" style="justify-content:space-between;align-items:flex-end"><div><div class="serif" style="font-size:34px;line-height:1">${learnedCount()}</div><div class="small muted" style="margin-top:4px">kelime biliyorsun</div></div><div style="text-align:right"><div class="serif" style="font-size:22px;line-height:1">${seenCount() - learnedCount()}</div><div class="small muted" style="margin-top:4px">öğreniliyor</div></div></div>
-      <div style="height:6px"></div>${lvlRows}</div>
-    <div class="sec"><h2>Şu anki bölüm</h2></div>
-    <button class="card" data-act="unit" data-u="${cu.i}" style="display:flex;gap:12px;align-items:center;text-align:left;width:100%"><span class="lvlrow" style="padding:0"><span class="lv" style="background:var(--pink);color:#fff">${cu.l}</span></span><span style="flex:1;min-width:0"><span class="small muted">Bölüm ${cuN} / ${cuT}</span><br><b style="font-size:15px">${esc(cu.u)}</b><div class="bar" style="margin-top:6px"><i style="width:${Math.max(cuSeen ? 3 : 0, cuSeen / cu.ids.length * 100)}%"></i></div><span class="small muted">${cuSeen} / ${cu.ids.length} kelime görüldü</span></span><span class="link">Devam ›</span></button>
-    <div class="sec"><h2>İzle & dinle</h2><button class="link" data-act="go" data-v="watch">Tümü ›</button></div>
-    <button class="card" data-act="go" data-v="watch" style="display:flex;gap:12px;align-items:center;text-align:left;width:100%"><span class="iconbtn" style="color:#e0483e;background:#ffe9e9">${IC.yt}</span><span style="flex:1"><b style="font-size:15px">${esc(YT.find(y => y.l === currentLevel()).items[0].t)}</b><br><span class="small muted">Seviyene uygun video önerileri</span></span><span class="link">›</span></button>`;
+      <button class="tile" data-act="start" data-k="artikel"><span class="em" style="background:var(--der-soft)">🎯</span><b>Artikel oyunu</b><small>der · die · das</small></button>
+      <button class="tile" data-act="start" data-k="notes"><span class="em" style="background:#fff3c4">⭐</span><b>Notlarım</b><small>${noteCount()} kelime</small></button>
+      <button class="tile" data-act="start" data-k="hard"><span class="em" style="background:var(--peach-soft)">🔁</span><b>Zor kelimeler</b><small>${hardIds().length ? hardIds().length + ' bekliyor' : 'Şimdilik yok 🎉'}</small></button>
+    </div>`;
+  const side = `
+    <div class="card"><div class="row-flex" style="justify-content:space-between"><b style="font-size:15px">Günlük hedefin</b><span class="small muted">🔥 ${st} gün</span></div>
+      <div class="row-flex" style="margin-top:10px"><div style="width:96px;flex:none">${ringSvg(goalPct, '#f6e7ee', '#f06f9c')}</div><div><b class="serif" style="font-size:22px">${Math.min(t.n, goal)} / ${goal}</b><div class="small muted" style="line-height:1.4;margin-top:2px">${goalMet ? 'Hedef tamam, harikasın!' : `Hedefe ${goal - t.n} soru kaldı.`}</div></div></div>
+      <div class="weekchk">${wk.map(x => `<span><i class="${x.n ? 'on' : x.fz ? 'fz' : ''}">${x.n ? '✓' : x.fz ? '❄' : ''}</i>${TR_DAYS[x.d.getDay()]}</span>`).join('')}</div></div>
+    <div class="card">${monthCal()}</div>
+    <div class="wotd"><span class="gift">🎁</span><div class="small muted" style="font-weight:700">GÜNÜN KELİMESİ · ${wotd.l}</div>
+      <div class="big" style="margin-top:8px">${wordHtml(wotd)}</div>
+      <div style="margin:6px 0 2px;font-weight:600">${esc(wotd.t)}</div>
+      ${exampleOf(wotd) ? `<div class="small muted" style="line-height:1.45">${markIn(exampleOf(wotd), wotd)}</div>` : ''}
+      <div class="row-flex" style="margin-top:12px"><button class="mini" data-act="say" data-t="${esc(plainWord(wotd))}">🔊 Dinle</button><button class="mini ${isSaved(wotd.id) ? 'on' : ''}" data-act="save" data-id="${wotd.id}">${isSaved(wotd.id) ? '⭐ Notlarımda' : '☆ Notlarıma ekle'}</button></div></div>
+    <button class="card" data-act="go" data-v="watch" style="display:flex;gap:12px;align-items:center;text-align:left;width:100%"><span class="iconbtn" style="color:#e0483e;background:#ffe9e9">${IC.yt}</span><span style="flex:1"><b style="font-size:14.5px">${esc(YT.find(y => y.l === lvl).items[0].t)}</b><br><span class="small muted">İzle & dinle</span></span><span class="link">›</span></button>`;
+  return `<div class="hello"><div>${logo()}<h1 style="margin-top:6px">${greet}${s.name ? ', ' + esc(s.name) : ''}! 👋</h1><div class="date">${now.getDate()} ${TR_MONTHS[now.getMonth()]} · Bugün yeni bir şey öğrenelim.</div></div>
+      <div class="pillrow"><span class="stat-pill">🔥 ${st}</span></div></div>
+    <div style="height:18px"></div>
+    <div class="dash"><div class="main">${main}</div><div class="side">${side}</div></div>`;
 }
 
 /* --- tur ekranı --- */
@@ -670,9 +857,10 @@ function vSession() {
   const top = `<div class="topbar"><button class="iconbtn" data-act="quit" aria-label="Turu bitir">${IC.close}</button><div class="progress"><i style="width:${pct}%"></i></div><span class="small muted">${SES.i + 1}/${total}</span></div>`;
   const st = SES.st;
   const again = it.again ? `<span class="chip hard">tekrar</span>` : '';
+  const star = it.id != null ? `<button class="mini star ${isSaved(it.id) ? 'on' : ''}" data-act="save" data-id="${it.id}" title="Notlarıma ekle">${isSaved(it.id) ? '⭐' : '☆'} Not</button>` : '';
   if (it.t === 'intro') {
     const w = W[it.id], ex = exampleOf(w), tip = artTip(w), pl = pluralTxt(w);
-    return top + `<div class="card q pop"><span class="kind">🌱 YENİ KELİME · ${w.l}</span>
+    return top + `<div class="card q pop" style="position:relative">${star}<span class="kind">🌱 YENİ KELİME · ${w.l}</span>
       <div class="word">${wordHtml(w)}</div>${pl ? `<div class="plural">${esc(pl)}</div>` : ''}${w.f ? `<div class="plural">er/sie/es ${esc(w.f)}</div>` : ''}
       ${spkBtn(plainWord(w))}
       <div class="meaning" style="margin-top:6px">${esc(w.t)}</div>
@@ -691,7 +879,7 @@ function vSession() {
     let fb = '';
     if (st && !st.ok) fb = `<div class="verdict bad">Doğrusu: ${it.t === 'mc' ? esc(w.t) : esc(plainWord(w))}<small>Merak etme, bu kelimeyi birazdan tekrar soracağım.</small></div><button class="btn btn-pink btn-block" style="margin-top:12px" data-act="next">Devam <span class="kbd">Enter</span></button>`;
     else if (st && st.ok) fb = `<div class="verdict ok">Doğru! ✓</div>`;
-    return top + `<div class="card q pop ${st && !st.ok ? 'shake' : ''}">${prompt}</div><div class="opts">${ob}</div>${fb}`;
+    return top + `<div class="card q pop ${st && !st.ok ? 'shake' : ''}" style="position:relative">${star}${prompt}</div><div class="opts">${ob}</div>${fb}`;
   }
   if (it.t === 'art') {
     const w = W[it.id];
@@ -699,7 +887,7 @@ function vSession() {
     const tip = artTip(w);
     let fb = '';
     if (st) fb = `<div class="verdict ${st.ok ? 'ok' : 'bad'}">${st.ok ? 'Doğru! ✓' : 'Doğrusu:'} <span class="w-${w.a}">${esc(plainWord(w))}</span>${w.p ? `<small>Çoğul: die ${esc(w.p)}</small>` : ''}</div>${tip ? `<div class="tip" style="margin-top:10px">💡 ${tip}</div>` : ''}${!st.ok ? `<button class="btn btn-pink btn-block" style="margin-top:12px" data-act="next">Devam <span class="kbd">Enter</span></button>` : ''}`;
-    return top + `<div class="card q pop ${st && !st.ok ? 'shake' : ''}"><span class="kind">🎯 ARTİKEL HANGİSİ? ${again}</span><div class="word">___ ${esc(w.w)}</div><div class="muted">${esc(w.t)}</div>${spkBtn(w.w)}</div><div class="artbtns">${bt}</div>${fb}<p class="small muted center" style="margin-top:10px">Klavye: 1 der · 2 die · 3 das</p>`;
+    return top + `<div class="card q pop ${st && !st.ok ? 'shake' : ''}" style="position:relative">${star}<span class="kind">🎯 ARTİKEL HANGİSİ? ${again}</span><div class="word">___ ${esc(w.w)}</div><div class="muted">${esc(w.t)}</div>${spkBtn(w.w)}</div><div class="artbtns">${bt}</div>${fb}<p class="small muted center" style="margin-top:10px">Klavye: 1 der · 2 die · 3 das</p>`;
   }
   if (it.t === 'cloze') {
     const w = W[it.id], c = w.c; const before = c.s.slice(0, c.i), ans = c.s.slice(c.i, c.i + c.n), after = c.s.slice(c.i + c.n);
@@ -715,7 +903,7 @@ function vSession() {
         <div class="row-flex" style="margin-top:12px"><button class="btn btn-ghost" data-act="say" data-t="${esc(c.s)}">🔊 Dinle</button><button class="btn btn-pink" style="flex:1" data-act="next">Devam <span class="kbd">Enter</span></button></div>`;
     }
     const tr = st && w.xt ? `<div class="small muted" style="margin-top:8px">${esc(w.xt)}</div>` : '';
-    return top + `<div class="card q pop ${st && !st.ok ? 'shake' : ''}"><span class="kind">✍️ BOŞLUĞU DOLDUR · ${w.l} ${again}</span>
+    return top + `<div class="card q pop ${st && !st.ok ? 'shake' : ''}" style="position:relative">${star}<span class="kind">✍️ BOŞLUĞU DOLDUR · ${w.l} ${again}</span>
       <div class="cloze">${esc(before)}${mid}${esc(after)}</div>${tr}
       <div class="small muted" style="margin-top:6px">Aranan kelime: <b>${esc(w.t)}</b>${isNoun(w) ? ` <span class="chip ${w.a}">${w.a}</span>` : ''}</div>${hint}
       ${!st ? `<div class="umlaut">${['ä', 'ö', 'ü', 'ß', 'Ä', 'Ö', 'Ü'].map(ch => `<button data-act="ins" data-c="${ch}">${ch}</button>`).join('')}</div>` : ''}</div>
@@ -727,6 +915,13 @@ function vSession() {
     let fb = '';
     if (st) fb = `<div class="verdict ${st.ok ? 'ok' : 'bad'}">${st.ok ? 'Doğru! ✓' : 'Doğrusu: ' + esc(p.de)}</div>${!st.ok ? `<button class="btn btn-pink btn-block" style="margin-top:12px" data-act="next">Devam</button>` : ''}`;
     return top + `<div class="card q pop"><span class="kind">💬 ALMANCADA NASIL DENİR? ${again}</span><div class="meaning" style="margin:20px 0 4px">${esc(p.tr)}</div><div class="small muted">${esc(p.th)}</div></div><div class="opts">${ob}</div>${fb}`;
+  }
+  if (it.t === 'cflash') {
+    const c = S.notes.custom.find(x => x.cid === it.cid); if (!c) { setTimeout(next, 0); return top; }
+    return top + `<div class="card q pop"><span class="kind">✏️ KENDİ KELİMEM</span><div class="word">${esc(c.de)}</div>${spkBtn(c.de)}
+      ${SES.flip ? `<div class="meaning">${esc(c.tr)}</div>${c.n ? `<div class="tip">📝 ${esc(c.n)}</div>` : ''}` : ''}</div>
+      ${SES.flip ? `<div class="row-flex" style="margin-top:14px"><button class="btn btn-soft" style="flex:1" data-act="flashans" data-ok="0">😅 Bilmiyorum</button><button class="btn btn-pink" style="flex:1" data-act="flashans" data-ok="1">🌸 Biliyorum</button></div>`
+        : `<button class="btn btn-pink btn-block" style="margin-top:14px" data-act="flip">Anlamını göster <span class="kbd">Boşluk</span></button>`}`;
   }
   if (it.t === 'flash') {
     const w = W[it.id];
@@ -820,6 +1015,7 @@ function wordSheet(id) {
     ${exs}${tip ? `<div class="tip" style="margin-top:10px">💡 ${tip}</div>` : ''}${w.o ? `<div class="tip" style="margin-top:10px;background:var(--lav-soft)">↔️ Zıt anlamlısı: <b style="color:var(--lav)">${esc(w.o)}</b></div>` : ''}
     ${r && r.state !== 'new' ? `<p class="small muted center" style="margin-top:12px">${r.state === 'review' ? 'Sonraki tekrar: ' + new Date(r.due).toLocaleDateString('tr-TR') : 'Öğrenme aşamasında'} · ${r.wrong || 0} kez yanlış</p>` : ''}
     <div class="row-flex" style="margin-top:14px">${s === 'done' ? `<button class="btn btn-ghost" style="flex:1" data-act="relearn" data-id="${id}">Tekrar öğren</button>` : `<button class="btn btn-ghost" style="flex:1" data-act="known" data-id="${id}">Bunu biliyorum</button>`}<button class="btn btn-pink" style="flex:1" data-act="learnone" data-id="${id}">Şimdi çalış</button></div>
+    <button class="btn btn-block ${isSaved(id) ? 'btn-lav' : 'btn-ghost'}" style="margin-top:8px" data-act="save" data-id="${id}">${isSaved(id) ? '⭐ Notlarımda (çıkar)' : '☆ Notlarıma ekle'}</button>
     <button class="btn btn-block" style="margin-top:8px;color:var(--muted)" data-act="closesheet">Kapat</button>`;
 }
 function renderSheet() {
@@ -827,6 +1023,50 @@ function renderSheet() {
   if (sheet == null) return;
   const bg = document.createElement('div'); bg.className = 'sheet-bg'; bg.dataset.act = 'closesheet';
   bg.innerHTML = `<div class="sheet" data-stop="1">${wordSheet(sheet)}</div>`; document.body.appendChild(bg);
+}
+
+/* --- notlarım --- */
+const noteCount = () => Object.keys(S.notes.saved).length + S.notes.custom.length;
+function toggleSave(id) {
+  if (S.notes.saved[id]) { delete S.notes.saved[id]; toast('Notlarından çıkarıldı'); }
+  else { S.notes.saved[id] = { n: '', ts: Date.now() }; toast('⭐ Notlarına eklendi'); }
+  save();
+}
+let noteQ = '', noteForm = false;
+function noteSugg() {
+  const q = noteQ.trim().toLowerCase(); if (q.length < 2) return '';
+  const hits = W.filter(w => w.w.toLowerCase().includes(q) || w.t.toLowerCase().includes(q))
+    .sort((a, b) => (b.w.toLowerCase() === q) - (a.w.toLowerCase() === q) || (b.w.toLowerCase().startsWith(q)) - (a.w.toLowerCase().startsWith(q)) || a.w.length - b.w.length).slice(0, 6);
+  if (!hits.length) return `<div class="sugg"><div style="padding:12px 14px" class="small muted">Sözlükte bulunamadı. Aşağıdan kendi kelimeni ekleyebilirsin.</div></div>`;
+  return `<div class="sugg">${hits.map(w => `<button data-act="save" data-id="${w.id}"><span><b>${wordHtml(w)}</b> <span class="small muted">${esc(w.t)}</span></span><span class="chip ${isSaved(w.id) ? 'done' : 'hard'}">${isSaved(w.id) ? '✓ ekli' : '+ ekle'}</span></button>`).join('')}</div>`;
+}
+function vNotes() {
+  const saved = Object.entries(S.notes.saved).sort((a, b) => b[1].ts - a[1].ts);
+  const cust = S.notes.custom.slice().sort((a, b) => b.ts - a.ts);
+  const rows = saved.map(([id, v]) => { const w = W[id], st = status(+id);
+    return `<div class="nrow"><div class="row-flex"><span class="dot ${artClass(w.a)}" style="width:9px;height:9px;border-radius:50%;background:${w.a ? `var(--${w.a})` : '#d9cbd2'}"></span><div style="flex:1;min-width:0"><b class="serif" style="font-size:18px;font-weight:500">${wordHtml(w)}</b> <span class="chip ${st}" style="margin-left:4px">${STATUS_TXT[st]}</span><div class="small muted">${esc(w.t)}</div></div><button class="iconbtn speak" style="width:34px;height:34px" data-act="say" data-t="${esc(plainWord(w))}">${IC.spk}</button><button class="x" data-act="unsave" data-id="${id}" aria-label="Çıkar">✕</button></div>
+      <textarea data-note="${id}" rows="1" placeholder="Kendi notun (ör. nasıl hatırlarım?)">${esc(v.n)}</textarea></div>`; }).join('');
+  const crows = cust.map(c => `<div class="nrow"><div class="row-flex"><span style="font-size:14px">✏️</span><div style="flex:1;min-width:0"><b class="serif" style="font-size:18px;font-weight:500">${esc(c.de)}</b> <span class="chip learn" style="margin-left:4px">kendi kelimem</span><div class="small muted">${esc(c.tr)}</div></div><button class="iconbtn speak" style="width:34px;height:34px" data-act="say" data-t="${esc(c.de)}">${IC.spk}</button><button class="x" data-act="delcustom" data-c="${esc(c.cid)}" aria-label="Sil">✕</button></div>
+      <textarea data-cnote="${esc(c.cid)}" rows="1" placeholder="Notun">${esc(c.n)}</textarea></div>`).join('');
+  const n = noteCount();
+  return `<div class="hello"><div><h1>Notlarım</h1><div class="date">Tekrar etmek istediğin kelimeler ve kendi notların</div></div><span class="stat-pill">⭐ ${n}</span></div>
+    <div style="height:16px"></div>
+    <div class="dash"><div class="main">
+      <button class="btn btn-pink btn-block" data-act="start" data-k="notes" ${n ? '' : 'disabled'}>⭐ Notlarımı çalış${n ? ` (${Math.min(n, 15)} kelime)` : ''}</button>
+      <div class="sec"><h2>Kelime ekle</h2></div>
+      <div class="search"><input class="input" id="noteQ" placeholder="Almanca ya da Türkçe ara: Tisch, masa…" value="${esc(noteQ)}" autocomplete="off">${IC.search}</div>
+      <div id="noteSugg">${noteSugg()}</div>
+      ${noteForm ? `<div class="card" style="margin-top:10px"><b style="font-size:14px">Kendi kelimeni ekle</b>
+        <div class="row-flex" style="margin-top:10px"><input class="input" id="cDe" placeholder="Almanca (ör. der Feierabend)"><input class="input" id="cTr" placeholder="Türkçe"></div>
+        <div class="row-flex" style="margin-top:10px"><button class="btn btn-sm btn-ghost" data-act="noteform">Vazgeç</button><button class="btn btn-sm btn-pink" style="flex:1" data-act="addcustom">Ekle</button></div></div>`
+        : `<button class="btn btn-sm" style="margin-top:8px;color:var(--pink)" data-act="noteform">✏️ Listede yok mu? Kendi kelimeni ekle</button>`}
+      <div class="sec"><h2>Kaydettiğim kelimeler</h2><span class="small muted">${n}</span></div>
+      <div class="card" style="padding:2px 16px">${rows + crows || `<div class="empty"><div style="font-size:30px">⭐</div>Henüz kelime yok.<br><span class="small">Turda ya da sözlükte ☆ simgesine dokunarak ekleyebilirsin.</span></div>`}</div>
+    </div><div class="side">
+      <div class="card"><b style="font-size:15px">📝 Not defterim</b><div class="small muted" style="margin:4px 0 0">Gramer kuralları, cümleler, aklına gelenler… Otomatik kaydedilir.</div>
+        <textarea class="memo" id="memo" placeholder="Örn: Akkusativ’de sadece der → den olur.">${esc(S.notes.memo)}</textarea></div>
+      <div class="card small muted" style="line-height:1.5">💡 İpucu: Turda zorlandığın kelimede kartın köşesindeki <b>☆</b> simgesine dokun; kelime buraya eklenir ve “Notlarımı çalış” ile ayrıca tekrar edersin.</div>
+    </div></div>`;
 }
 
 /* --- bölümler (yol haritası) --- */
@@ -880,8 +1120,11 @@ function vMe() {
       <div class="card stat"><div class="num">${total}</div><div class="lab">toplam cevap</div></div>
       <div class="card stat"><div class="num">${n7 ? Math.round(ok7 / n7 * 100) + '%' : '–'}</div><div class="lab">son 7 gün doğruluk</div></div>
     </div>
-    <div class="sec"><h2>Son 5 hafta</h2><span class="small muted">❄️ mavi = dondurulan gün</span></div>
-    <div class="card"><div class="cal" style="margin-bottom:6px">${['Pt', 'Sa', 'Ça', 'Pe', 'Cu', 'Ct', 'Pz'].map(x => `<span class="small muted center">${x}</span>`).join('')}</div><div class="cal">${cal}</div></div>
+    <div class="sec"><h2>Takvim</h2></div>
+    <div class="card">${monthCal()}</div>
+    <div class="sec"><h2>Bu hafta</h2></div>
+    <div class="card">${weekChart()}</div>
+    <button class="card" data-act="go" data-v="watch" style="display:flex;gap:12px;align-items:center;text-align:left;width:100%;margin-top:16px"><span class="iconbtn" style="color:#e0483e;background:#ffe9e9">${IC.yt}</span><span style="flex:1"><b>İzle & dinle</b><br><span class="small muted">Seviyene göre YouTube önerileri</span></span><span class="link">›</span></button>
     <div class="sec"><h2>Ayarlar</h2></div>
     <div class="card">
       <div class="set-row"><div><div class="t">Adın</div><div class="d">Selamlamada kullanılır (isteğe bağlı)</div></div><input class="input" style="max-width:160px" data-set="name" value="${esc(s.name)}" placeholder="Adın"></div>
@@ -931,6 +1174,13 @@ document.addEventListener('click', e => {
     case 'closesheet': sheet = null; renderSheet(); break;
     case 'studytheme': { const u = UNITS.find(x => x.u === wl.theme && x.l === wl.level); if (u) openUnit(u.i); break; }
     case 'unit': openUnit(+d.u); break;
+    case 'save': { toggleSave(+d.id); if (view === 'session') { const v = $('#clozeIn')?.value; render(); if (v != null && $('#clozeIn')) $('#clozeIn').value = v; } else if (view === 'notes') { $('#noteSugg').innerHTML = noteSugg(); } else render(); break; }
+    case 'unsave': delete S.notes.saved[+d.id]; save(); render(); break;
+    case 'noteform': noteForm = !noteForm; render(); if (noteForm) setTimeout(() => $('#cDe')?.focus(), 30); break;
+    case 'addcustom': { const de = ($('#cDe')?.value || '').trim(), tr = ($('#cTr')?.value || '').trim(); if (!de || !tr) { toast('Almancası ve Türkçesi gerekli'); break; }
+      S.notes.custom.push({ cid: 'c' + Date.now().toString(36), de, tr, n: '', ts: Date.now() }); save(); noteForm = false; toast('✏️ Kelimen eklendi'); render(); break; }
+    case 'delcustom': S.notes.custom = S.notes.custom.filter(c => c.cid !== d.c); save(); render(); break;
+    case 'calm': { calM.m += +d.d; if (calM.m < 0) { calM.m = 11; calM.y--; } if (calM.m > 11) { calM.m = 0; calM.y++; } render(); break; }
     case 'pathtoggle': { const l = d.l; pathOpen[l] = !(pathOpen[l] ?? (l === currentLevel())); render(); break; }
     case 'introknown': { const it = cur(); if (!it) break; const id = it.id; S.prog[id] = { ...blank(), ...(S.prog[id] || {}), state: 'review', known: 1, s: 90, d: 3, due: Date.now() + 90 * DAY, last: Date.now(), reps: 1, wrong: 0 };
       const dk = dayKey(); const dd = S.days[dk] || (S.days[dk] = { n: 0, ok: 0, nw: 0 }); dd.nw++; save();
@@ -944,8 +1194,13 @@ document.addEventListener('click', e => {
     case 'reset': if (confirm('Tüm ilerlemen silinecek. Emin misin?')) { localStorage.removeItem(LS_KEY); load(); SES = null; view = 'welcome'; render(); } break;
   }
 });
+let memoT;
 document.addEventListener('input', e => {
   if (e.target.id === 'q') { wl.q = e.target.value; wl.limit = 80; $('#wlist').innerHTML = wordListHtml(); }
+  if (e.target.id === 'noteQ') { noteQ = e.target.value; $('#noteSugg').innerHTML = noteSugg(); }
+  if (e.target.id === 'memo') { S.notes.memo = e.target.value; clearTimeout(memoT); memoT = setTimeout(save, 400); }
+  if (e.target.dataset.note) { const v = S.notes.saved[e.target.dataset.note]; if (v) { v.n = e.target.value; clearTimeout(memoT); memoT = setTimeout(save, 400); } }
+  if (e.target.dataset.cnote) { const c = S.notes.custom.find(x => x.cid === e.target.dataset.cnote); if (c) { c.n = e.target.value; clearTimeout(memoT); memoT = setTimeout(save, 400); } }
 });
 document.addEventListener('change', e => {
   const t = e.target;
@@ -981,7 +1236,7 @@ document.addEventListener('keydown', e => {
     if (it.t === 'intro' || SES.st) { e.preventDefault(); next(); return; }
   }
   if (inInput) return;
-  if (it.t === 'flash' && !SES.flip && e.key === ' ') { e.preventDefault(); SES.flip = true; render(); return; }
+  if ((it.t === 'flash' || it.t === 'cflash') && !SES.flip && e.key === ' ') { e.preventDefault(); SES.flip = true; render(); return; }
   if (SES.st) return;
   if ((it.t === 'mc' || it.t === 'rev' || it.t === 'phrase') && /^[1-4]$/.test(e.key)) {
     const opts = it.t === 'phrase' ? phraseOptions(it) : optionsFor(it); const o = opts[+e.key - 1]; if (o) answer(o.ok, { pick: +e.key - 1 });
@@ -996,7 +1251,7 @@ async function importData(file) {
   try {
     const d = JSON.parse(await file.text());
     if (!d || d.app !== 'wordbloom-deutsch' || !d.prog) throw new Error('Bu bir Wordbloom Deutsch yedeği değil');
-    delete d.app; S = d; S.settings = { ...DEF, ...(S.settings || {}) }; S.days = S.days || {}; S.frozen = S.frozen || {}; S.onboarded = true; save(); toast('Yedek yüklendi ✓'); go('home');
+    delete d.app; S = d; S.settings = { ...DEF, ...(S.settings || {}) }; S.days = S.days || {}; S.frozen = S.frozen || {}; fixNotes(); S.onboarded = true; save(); toast('Yedek yüklendi ✓'); go('home');
   } catch (err) { toast('Yüklenemedi: ' + err.message); }
 }
 function downloadIcs() {
