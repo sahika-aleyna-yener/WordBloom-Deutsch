@@ -52,3 +52,6 @@ Kelimeler aşağıdaki listelerden derlendi:
 - almancaeskisehir.com A1 kelime listesi
 
 Kaynak listelerdeki hatalı Türkçe karşılıklar (yaklaşık %25) tek tek düzeltildi. A2–B1 örnek cümlelerinin bir kısmı uygulama için yazıldı. Kelime listelerinin hakları ilgili yayıncılara aittir.
+
+## Sesler
+Kelime telaffuzları, Wiktionary gönüllülerinin Wikimedia Commons üzerindeki kayıtlarıdır (CC BY-SA). Kaydı olmayan kelimeler ve cümleler tarayıcının Almanca sesiyle okunur.
